@@ -179,9 +179,8 @@ img{max-width:100%;display:block}
 </div>
 <nav class="header-nav">
 <a href="#collections" class="active">Collections</a>
-<a href="#peptides">Peptides</a>
 <a href="#bienetre">Bien-être</a>
-<a href="https://nextora.fr" target="_blank">Boutique NEXTORA</a>
+<a href="#peptides">Peptides</a>
 </nav>
 <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 </header>
@@ -193,7 +192,6 @@ img{max-width:100%;display:block}
 <p>Des ebooks éducatifs fondés sur la science — peptides, nutrition, mindset et développement personnel. Téléchargement instantané.</p>
 <div class="hero-actions">
 <a href="#collections" class="btn-primary">Découvrir les collections</a>
-<a href="https://nextora.fr" class="btn-secondary" target="_blank">Boutique NEXTORA</a>
 </div>
 <div class="hero-stats">
 <div class="hero-stat"><div class="num" id="statBooks">66</div><div class="label">Ebooks</div></div>
@@ -210,8 +208,8 @@ img{max-width:100%;display:block}
 
 <div class="coll-tabs">
 <div class="coll-tab active" onclick="filterCollection('all',this)">Tous</div>
-<div class="coll-tab" onclick="filterCollection('peptide',this)">Peptides</div>
 <div class="coll-tab" onclick="filterCollection('bienetre',this)">Bien-être</div>
+<div class="coll-tab" onclick="filterCollection('peptide',this)">Peptides</div>
 <div class="coll-tab" onclick="filterCollection('stack',this)">Stacks</div>
 <div class="coll-tab" onclick="filterCollection('guide',this)">Guide complet</div>
 <div class="coll-tab" onclick="filterCollection('perte',this)">Perte de poids</div>
@@ -281,14 +279,15 @@ img{max-width:100%;display:block}
 </div>
 <div class="footer-col">
 <h4>Collections</h4>
-<a href="#" onclick="filterCollection('peptide');return false">Peptides</a>
 <a href="#" onclick="filterCollection('bienetre');return false">Bien-être</a>
+<a href="#" onclick="filterCollection('peptide');return false">Peptides</a>
 <a href="#" onclick="filterCollection('stack');return false">Stacks</a>
 <a href="#" onclick="filterCollection('guide');return false">Guide complet</a>
 </div>
 <div class="footer-col">
-<h4>Outils</h4>
-<a href="https://nextora.fr" target="_blank">Boutique NEXTORA</a>
+<h4>Aide</h4>
+<a href="#" onclick="showLegal('faq')">FAQ</a>
+<a href="mailto:contact@nextora.fr">Contact</a>
 </div>
 <div class="footer-col">
 <h4>Légal</h4>
@@ -336,7 +335,7 @@ const STRIPE_PK = 'pk_live_REMPLACE_PAR_TA_CLE_STRIPE';
 // ========== EBOOK DATABASE ==========
 const ebooks = [
 // GUIDE PRINCIPAL
-{id:'peptides-decoded',name:'Peptides Decoded',sub:'Le guide complet des protocoles peptidiques',cat:'guide',tags:['guide'],price:12.99,best:true,
+{id:'peptides-decoded',name:'Peptides Decoded',sub:'Le guide complet des protocoles peptidiques',cat:'guide',tags:['guide'],price:29.99,best:true,
 desc:'Le guide ultime pour comprendre les peptides — 55 molécules décryptées, protocoles indicatifs, références scientifiques.',
 chapters:['Introduction aux peptides','Classification et familles','Mécanismes d\'action','Protocoles indicatifs','Reconstitution et conservation','Stacks populaires','Sécurité et effets secondaires','Cadre réglementaire','Glossaire scientifique','Références et études']},
 
