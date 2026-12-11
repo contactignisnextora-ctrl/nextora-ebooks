@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merci — NEXTORA Ebooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#060612;color:#F5F5F5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.container{max-width:600px;text-align:center}
+.check{width:80px;height:80px;border-radius:50%;background:rgba(52,211,153,0.1);border:3px solid #34D399;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px}
+h1{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;margin-bottom:12px}
+h1 .gold{background:linear-gradient(135deg,#D4A843,#E8C46A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{color:#B0B0C8;line-height:1.7;margin-bottom:24px}
+.download-box{background:#0E0E24;border:1px solid rgba(212,168,67,0.2);border-radius:16px;padding:32px;margin-bottom:24px}
+.download-box h3{font-size:18px;margin-bottom:16px;color:#D4A843}
+.download-btn{display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#D4A843,#C49835);color:#060612;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;transition:all .3s;margin:8px}
+.download-btn:hover{opacity:0.9;transform:translateY(-2px)}
+.back-link{color:#D4A843;font-size:14px;margin-top:16px;display:inline-block}
+.social{margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05)}
+.social p{font-size:13px;color:#707090}
+.social-links{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.social-links a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(212,168,67,0.2);display:flex;align-items:center;justify-content:center;color:#707090;text-decoration:none;font-size:14px;transition:all .3s}
+.social-links a:hover{border-color:#D4A843;color:#D4A843}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="check">✓</div>
+<h1>Merci pour ton <span class="gold">achat</span> !</h1>
+<p>Ton paiement a été confirmé. Tu peux télécharger ton ebook ci-dessous.</p>
+
+<div class="download-box">
+<h3 id="ebookName">Ton ebook NEXTORA</h3>
+<a href="#" id="downloadBtn" class="download-btn" download>Télécharger ton ebook</a>
+<br>
+<a href="#" id="downloadBtnEN" class="download-btn" style="background:transparent;border:1px solid #D4A843;color:#D4A843;font-size:13px" download>English version</a>
+<a href="#" id="downloadBtnDE" class="download-btn" style="background:transparent;border:1px solid #D4A843;color:#D4A843;font-size:13px" download>Deutsche Version</a>
+</div>
+
+<p style="font-size:13px;color:#707090">Le lien de téléchargement restera actif pendant 7 jours.<br>En cas de problème, contacte-nous via nextora.fr</p>
+
+<a href="https://ebooks.nextora.fr" class="back-link">← Retour à la boutique</a>
+
+<div class="social">
+<p>Suis-nous sur les réseaux pour du contenu exclusif</p>
+<div class="social-links">
+<a href="#" title="TikTok">T</a>
+<a href="#" title="Instagram">I</a>
+<a href="#" title="Facebook">F</a>
+</div>
+</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const ebookId = params.get('ebook');
+
+const ebookNames = {
+'peptides-decoded':'Peptides Decoded',
+'bpc-157':'BPC-157','ghk-cu':'GHK-Cu','tb-500':'TB-500',
+'semaglutide':'Sémaglutide','tirzepatide':'Tirzépatide','retatrutide':'Rétatrutide',
+'wolverine':'Wolverine','glow':'Glow','klow':'KLOW',
+'epithalon':'Épithalon','cjc-ipamorelin':'CJC-1295 + Ipamorelin',
+'selank':'Selank','mots-c':'MOTS-c','dsip':'DSIP','ss-31':'SS-31',
+'pt-141':'PT-141','thymosin-alpha1':'Thymosin Alpha-1','mk-677':'MK-677',
+'aod-9604':'AOD-9604','dihexa':'Dihexa','kpv':'KPV','ll-37':'LL-37',
+'neuroscience-reussite':'Neuroscience pour créer sa réussite',
+'decoder-comportement':'Décoder le comportement humain',
+'penser-millionnaire':'Penser comme un millionnaire',
+'habitudes-constance':'Les bonnes habitudes',
+'manger-gras-maigrir':'Pourquoi manger gras pour maigrir',
+'manger-sans-sucre':'Comment manger sans sucre',
+'muscle-sous-glp1':'Éviter de perdre du muscle sous GLP-1',
+'protege-ton-temps':'Protège ton temps',
+'lancer-business':'Lancer son business',
+'procrastination':'Contre la procrastination',
+'dreamboard':'Comment faire un dreamboard'
+};
+
+if(ebookId && ebookNames[ebookId]){
+document.getElementById('ebookName').textContent = ebookNames[ebookId];
+document.title = `Merci — ${ebookNames[ebookId]} — NEXTORA`;
+// Les liens de téléchargement pointent vers les fichiers HTML protégés
+// À adapter selon ton hébergement
+document.getElementById('downloadBtn').href = `/downloads/fr/${ebookId}.html`;
+document.getElementById('downloadBtnEN').href = `/downloads/en/${ebookId}.html`;
+document.getElementById('downloadBtnDE').href = `/downloads/de/${ebookId}.html`;
+}
+</script>
+</body>
+</html>

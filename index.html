@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXTORA Ebooks — Guides éducatifs sur les peptides, la santé, le bien-être et le mindset. Téléchargement instantané après achat.">
+<meta property="og:title" content="NEXTORA Ebooks — Born to evolve">
+<meta property="og:description" content="Guides éducatifs premium sur les peptides, la nutrition et le développement personnel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebooks.nextora.fr">
+<meta property="og:image" content="https://ebooks.nextora.fr/og-image.jpg">
+<title>NEXTORA Ebooks — Born to evolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#060612;--bg2:#0E0E24;--bg3:#161638;--bg4:#1E1E4A;
+--gold:#D4A843;--gold2:#E8C46A;--gold3:#C49835;--gold-glow:rgba(212,168,67,0.08);
+--txt:#F5F5F5;--txt2:#B0B0C8;--txt3:#707090;
+--green:#34D399;--blue:#60A5FA;--purple:#A78BFA;--pink:#EC4899;
+--turquoise:#2DD4BF;--teal-bg:#0B1D3A;
+--radius:16px;--radius-sm:10px;
+--max-w:1200px;
+}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-decoration:none;transition:color .3s}
+a:hover{color:var(--gold2)}
+img{max-width:100%;display:block}
+
+/* HEADER */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,6,18,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(212,168,67,0.1);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.header-left{display:flex;align-items:center;gap:12px}
+.header-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;letter-spacing:2px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-sub{font-size:11px;color:var(--txt3);letter-spacing:3px;text-transform:uppercase}
+.header-nav{display:flex;gap:24px;align-items:center}
+.header-nav a{font-size:13px;font-weight:500;color:var(--txt2);letter-spacing:0.5px}
+.header-nav a:hover{color:var(--gold)}
+.header-nav a.active{color:var(--gold)}
+.header-cta{padding:8px 20px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:20px;font-size:13px;font-weight:700;letter-spacing:0.5px}
+.header-cta:hover{opacity:0.9;color:var(--bg)}
+.menu-toggle{display:none;background:none;border:none;color:var(--gold);cursor:pointer;padding:8px}
+
+/* HERO */
+.hero{padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,67,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;padding:6px 16px;border:1px solid rgba(212,168,67,0.3);border-radius:20px;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.15;margin-bottom:20px}
+.hero h1 .gold{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:var(--txt2);max-width:600px;margin:0 auto 32px;line-height:1.7}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:var(--radius-sm);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .3s;letter-spacing:0.5px}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);color:var(--bg)}
+.btn-secondary{padding:14px 32px;border:1px solid rgba(212,168,67,0.3);color:var(--gold);border-radius:var(--radius-sm);font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;background:transparent}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(212,168,67,0.05)}
+.hero-stats{display:flex;gap:48px;justify-content:center;margin-top:48px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:var(--gold)}
+.hero-stat .label{font-size:12px;color:var(--txt3);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+
+/* SECTION */
+.section{padding:80px 24px;max-width:var(--max-w);margin:0 auto}
+.section-label{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:700;margin-bottom:16px}
+.section-desc{font-size:15px;color:var(--txt2);max-width:560px;line-height:1.7;margin-bottom:40px}
+
+/* COLLECTION TABS */
+.coll-tabs{display:flex;gap:8px;margin-bottom:32px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.coll-tabs::-webkit-scrollbar{display:none}
+.coll-tab{flex-shrink:0;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(212,168,67,0.15);background:var(--bg2);color:var(--txt3);transition:all .3s}
+.coll-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-color:var(--gold)}
+.coll-tab:hover{border-color:var(--gold)}
+
+/* PRODUCT GRID */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.product{background:var(--bg2);border:1px solid rgba(212,168,67,0.08);border-radius:var(--radius);overflow:hidden;transition:all .3s;cursor:pointer;position:relative}
+.product:hover{border-color:rgba(212,168,67,0.3);transform:translateY(-4px);box-shadow:0 16px 48px rgba(212,168,67,0.08)}
+.product-cover{width:100%;aspect-ratio:3/4;background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-cover canvas{width:100%;height:100%}
+.product-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.product-badge.peptide{background:rgba(212,168,67,0.2);color:var(--gold)}
+.product-badge.bienetre{background:rgba(45,212,191,0.2);color:var(--turquoise)}
+.product-badge.guide{background:rgba(167,139,250,0.2);color:var(--purple)}
+.product-badge.best{position:absolute;top:12px;right:12px;left:auto;background:rgba(52,211,153,0.2);color:var(--green)}
+.product-info{padding:16px}
+.product-info h3{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.product-info .sub{font-size:12px;color:var(--txt3);margin-bottom:12px;line-height:1.4}
+.product-bottom{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--gold)}
+.product-btn{padding:8px 16px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:opacity .3s}
+.product-btn:hover{opacity:0.9}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+.feature{background:var(--bg2);border:1px solid rgba(212,168,67,0.06);border-radius:var(--radius);padding:28px;text-align:center;transition:all .3s}
+.feature:hover{border-color:rgba(212,168,67,0.2)}
+.feature-icon{font-size:32px;margin-bottom:12px}
+.feature h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.feature p{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* APP CTA */
+.app-cta{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid rgba(212,168,67,0.15);border-radius:var(--radius);padding:48px;display:flex;align-items:center;gap:40px;margin-top:40px}
+.app-cta-text{flex:1}
+.app-cta-text h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:12px}
+.app-cta-text p{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:20px}
+.app-cta-preview{flex:0 0 280px;height:400px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid rgba(212,168,67,0.1);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:13px}
+
+/* NEWSLETTER */
+.newsletter{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:48px;text-align:center;margin-top:60px}
+.newsletter h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px}
+.newsletter p{font-size:14px;color:var(--txt2);margin-bottom:24px}
+.newsletter-form{display:flex;gap:12px;max-width:400px;margin:0 auto}
+.newsletter-form input{flex:1;padding:12px 16px;background:var(--bg3);border:1px solid rgba(212,168,67,0.2);border-radius:var(--radius-sm);color:var(--txt);font-size:14px;outline:none}
+.newsletter-form input:focus{border-color:var(--gold)}
+.newsletter-form button{padding:12px 24px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border:none;border-radius:var(--radius-sm);font-weight:700;font-size:14px;cursor:pointer}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(212,168,67,0.08);padding:48px 24px 24px;margin-top:80px}
+.footer-content{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand .footer-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--gold);margin-bottom:8px}
+.footer-brand p{font-size:13px;color:var(--txt3);line-height:1.6;margin-bottom:16px}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,168,67,0.2);display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:14px;transition:all .3s}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+.footer-col h4{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:var(--txt3);margin-bottom:10px;transition:color .3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{max-width:var(--max-w);margin:32px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;font-size:12px;color:var(--txt3)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal{background:var(--bg2);border:1px solid rgba(212,168,67,0.15);border-radius:var(--radius);max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(212,168,67,0.2);background:var(--bg3);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;z-index:10}
+.modal-cover{width:100%;aspect-ratio:16/9;background:var(--bg3);display:flex;align-items:center;justify-content:center;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
+.modal-body{padding:32px}
+.modal-body h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;margin-bottom:8px}
+.modal-body .modal-sub{font-size:14px;color:var(--txt3);margin-bottom:20px}
+.modal-body .modal-desc{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:24px}
+.modal-body .modal-chapters{background:var(--bg3);border-radius:var(--radius-sm);padding:20px;margin-bottom:24px}
+.modal-body .modal-chapters h4{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.modal-body .modal-chapters li{font-size:13px;color:var(--txt2);padding:6px 0;padding-left:16px;position:relative;list-style:none}
+.modal-body .modal-chapters li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+.modal-cta{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;border-top:1px solid rgba(212,168,67,0.1);background:var(--bg3);border-radius:0 0 var(--radius) var(--radius)}
+.modal-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold)}
+.modal-buy{padding:14px 32px;background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--bg);border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:700;cursor:pointer;transition:all .3s}
+.modal-buy:hover{opacity:0.9;transform:translateY(-1px)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;background:var(--bg3);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius-sm);color:var(--green);font-size:14px;font-weight:600;z-index:300;transform:translateY(100px);opacity:0;transition:all .4s}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.header-nav{display:none}
+.menu-toggle{display:block}
+.hero{padding:100px 20px 60px}
+.hero-stats{gap:24px}
+.products{grid-template-columns:1fr 1fr}
+.app-cta{flex-direction:column;padding:28px;text-align:center}
+.app-cta-preview{flex:none;width:100%;height:300px}
+.footer-content{grid-template-columns:1fr 1fr}
+.modal-cta{flex-direction:column;gap:16px;text-align:center}
+.newsletter-form{flex-direction:column}
+}
+@media(max-width:480px){
+.products{grid-template-columns:1fr}
+.footer-content{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-left">
+<a href="/" class="header-logo">NEXTORA</a>
+<span class="header-sub">Ebooks</span>
+</div>
+<nav class="header-nav">
+<a href="#collections" class="active">Collections</a>
+<a href="#peptides">Peptides</a>
+<a href="#bienetre">Bien-être</a>
+<a href="https://nextora.fr" target="_blank">Boutique NEXTORA</a>
+</nav>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-badge">Born to evolve</div>
+<h1>Tes guides pour devenir<br>ta <span class="gold">meilleure version</span></h1>
+<p>Des ebooks éducatifs fondés sur la science — peptides, nutrition, mindset et développement personnel. Téléchargement instantané.</p>
+<div class="hero-actions">
+<a href="#collections" class="btn-primary">Découvrir les collections</a>
+<a href="https://nextora.fr" class="btn-secondary" target="_blank">Boutique NEXTORA</a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><div class="num" id="statBooks">66</div><div class="label">Ebooks</div></div>
+<div class="hero-stat"><div class="num">4</div><div class="label">Langues</div></div>
+<div class="hero-stat"><div class="num">à partir de 4,99€</div><div class="label">Prix accessible</div></div>
+</div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section" id="collections">
+<div class="section-label">Collections</div>
+<div class="section-title">Choisis ta collection</div>
+<div class="section-desc">Des guides éducatifs structurés, faciles à lire, avec des références scientifiques vérifiables.</div>
+
+<div class="coll-tabs">
+<div class="coll-tab active" onclick="filterCollection('all',this)">Tous</div>
+<div class="coll-tab" onclick="filterCollection('peptide',this)">Peptides</div>
+<div class="coll-tab" onclick="filterCollection('bienetre',this)">Bien-être</div>
+<div class="coll-tab" onclick="filterCollection('stack',this)">Stacks</div>
+<div class="coll-tab" onclick="filterCollection('guide',this)">Guide complet</div>
+<div class="coll-tab" onclick="filterCollection('perte',this)">Perte de poids</div>
+<div class="coll-tab" onclick="filterCollection('beaute',this)">Beauté</div>
+<div class="coll-tab" onclick="filterCollection('cognition',this)">Cognition</div>
+<div class="coll-tab" onclick="filterCollection('longevite',this)">Longévité</div>
+<div class="coll-tab" onclick="filterCollection('immunite',this)">Immunité</div>
+<div class="coll-tab" onclick="filterCollection('muscle',this)">Muscle</div>
+<div class="coll-tab" onclick="filterCollection('gh',this)">Hormone de croissance</div>
+</div>
+
+<div class="products" id="productsGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<div class="section-label">Pourquoi NEXTORA</div>
+<div class="section-title">Ce qui nous distingue</div>
+<div class="features">
+<div class="feature">
+<div class="feature-icon">📚</div>
+<h3>Contenu éducatif</h3>
+<p>Chaque ebook est fondé sur des études cliniques publiées et des données scientifiques vérifiables.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">⚡</div>
+<h3>Téléchargement instantané</h3>
+<p>Paiement sécurisé via Stripe. Ton ebook est disponible immédiatement après l'achat.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🌍</div>
+<h3>4 langues</h3>
+<p>Chaque guide est disponible en français, anglais, allemand et espagnol.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🛡️</div>
+<h3>Avertissement éducatif</h3>
+<p>Nos guides sont à but strictement éducatif. Consultez un professionnel de santé avant toute démarche.</p>
+</div>
+</div>
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="section">
+<div class="newsletter">
+<h3>Reste informé</h3>
+<p>Reçois les nouveaux guides et les offres exclusives.</p>
+<div class="newsletter-form">
+<input type="email" id="emailInput" placeholder="Ton email">
+<button onclick="subscribeNewsletter()">S'inscrire</button>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="footer-content">
+<div class="footer-brand">
+<div class="footer-logo">NEXTORA</div>
+<p>Born to evolve — Des guides éducatifs pour devenir ta meilleure version.</p>
+<div class="footer-social">
+<a href="#" id="linkTiktok" title="TikTok">T</a>
+<a href="#" id="linkInsta" title="Instagram">I</a>
+<a href="#" id="linkFb" title="Facebook">F</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Collections</h4>
+<a href="#" onclick="filterCollection('peptide');return false">Peptides</a>
+<a href="#" onclick="filterCollection('bienetre');return false">Bien-être</a>
+<a href="#" onclick="filterCollection('stack');return false">Stacks</a>
+<a href="#" onclick="filterCollection('guide');return false">Guide complet</a>
+</div>
+<div class="footer-col">
+<h4>Outils</h4>
+<a href="https://nextora.fr" target="_blank">Boutique NEXTORA</a>
+</div>
+<div class="footer-col">
+<h4>Légal</h4>
+<a href="#" onclick="showLegal('cgv')">CGV</a>
+<a href="#" onclick="showLegal('mentions')">Mentions légales</a>
+<a href="#" onclick="showLegal('confidentialite')">Confidentialité</a>
+<a href="#" onclick="showLegal('disclaimer')">Avertissement</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2027 NEXTORA. Tous droits réservés.</span>
+<span>Paiement sécurisé par Stripe</span>
+</div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div class="modal-cover" id="modalCover"></div>
+<div class="modal-body">
+<h2 id="modalTitle"></h2>
+<div class="modal-sub" id="modalSub"></div>
+<div class="modal-desc" id="modalDesc"></div>
+<div class="modal-chapters">
+<h4>Sommaire</h4>
+<ul id="modalChapters"></ul>
+</div>
+</div>
+<div class="modal-cta">
+<div class="modal-price" id="modalPrice"></div>
+<button class="modal-buy" id="modalBuy" onclick="buyEbook()">Acheter maintenant</button>
+</div>
+</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== STRIPE CONFIG ==========
+// REMPLACE PAR TA CLÉ PUBLIQUE STRIPE
+const STRIPE_PK = 'pk_live_REMPLACE_PAR_TA_CLE_STRIPE';
+
+// ========== EBOOK DATABASE ==========
+const ebooks = [
+// GUIDE PRINCIPAL
+{id:'peptides-decoded',name:'Peptides Decoded',sub:'Le guide complet des protocoles peptidiques',cat:'guide',tags:['guide'],price:12.99,best:true,
+desc:'Le guide ultime pour comprendre les peptides — 55 molécules décryptées, protocoles indicatifs, références scientifiques.',
+chapters:['Introduction aux peptides','Classification et familles','Mécanismes d\'action','Protocoles indicatifs','Reconstitution et conservation','Stacks populaires','Sécurité et effets secondaires','Cadre réglementaire','Glossaire scientifique','Références et études']},
+
+// STACKS
+{id:'wolverine',name:'Wolverine',sub:'Stack régénération — TB-500 + BPC-157',cat:'stack',tags:['stack','reparation'],price:4.99,best:true,
+desc:'Le stack de régénération ultime : TB-500 + BPC-157. Deux peptides complémentaires pour une récupération accélérée.',
+chapters:['Pourquoi ce stack','TB-500 : mécanisme','BPC-157 : mécanisme','Synergie des deux','Protocole indicatif','Reconstitution','Résultats attendus','Effets secondaires','Études cliniques','FAQ']},
+
+{id:'glow',name:'Glow',sub:'Stack beauté — GHK-Cu + BPC-157 + TB-500',cat:'stack',tags:['stack','beaute'],price:4.99,best:true,
+desc:'Le stack beauté de l\'intérieur : GHK-Cu + BPC-157 + TB-500. Collagène, élasticité, éclat.',
+chapters:['La peau de l\'intérieur','GHK-Cu : le chef d\'orchestre','BPC-157 : réparation dermique','TB-500 : migration cellulaire','Synergie du trio','Protocole indicatif','Routine complémentaire','Résultats attendus','Études','FAQ']},
+
+{id:'klow',name:'KLOW',sub:'Stack réparation — GHK-Cu + BPC-157 + TB-500 + KPV',cat:'stack',tags:['stack','reparation'],price:4.99,
+desc:'Le stack réparation complète : 4 peptides synergiques pour une régénération optimale avec action anti-inflammatoire.',
+chapters:['Philosophie du stack','GHK-Cu','BPC-157','TB-500','KPV : anti-inflammatoire','Synergie des 4','Protocole indicatif','Conservation','Études','FAQ']},
+
+// PEPTIDES POPULAIRES
+{id:'bpc-157',name:'BPC-157',sub:'Body Protection Compound-157',cat:'peptide',tags:['reparation'],price:4.99,best:true,
+desc:'Le peptide de réparation par excellence — gastrique à l\'origine, régénérateur universel.',
+chapters:['Qu\'est-ce que le BPC-157','Découverte et origine','Mécanismes d\'action','Applications','Voie orale vs injectable','Protocole indicatif','Reconstitution','Effets secondaires','Études cliniques','FAQ']},
+
+{id:'ghk-cu',name:'GHK-Cu',sub:'Glycyl-L-Histidyl-L-Lysine Copper',cat:'peptide',tags:['beaute','antiage'],price:4.99,
+desc:'Le peptide cuivré anti-âge — stimule le collagène, réduit les rides, accélère la cicatrisation.',
+chapters:['Découverte','Structure moléculaire','Mécanismes','Applications cutanées','Voies d\'administration','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
+
+{id:'tb-500',name:'TB-500',sub:'Thymosin Beta-4',cat:'peptide',tags:['reparation'],price:4.99,
+desc:'Le peptide de migration cellulaire — tendons, ligaments, muscles, récupération sportive.',
+chapters:['Qu\'est-ce que TB-500','Thymosin Beta-4 complète','Mécanismes','Applications','Protocole indicatif','Reconstitution','Effets secondaires','Études','Stacks','FAQ']},
+
+{id:'semaglutide',name:'Sémaglutide',sub:'Agoniste GLP-1 (Ozempic/Wegovy)',cat:'peptide',tags:['perte'],price:4.99,best:true,
+desc:'La révolution GLP-1 — perte de poids, contrôle glycémique, protection cardiovasculaire.',
+chapters:['La révolution GLP-1','Mécanisme d\'action','Essais STEP','Protocole indicatif','Titration','Effets secondaires','Alimentation sous GLP-1','Exercice','Études','FAQ']},
+
+{id:'tirzepatide',name:'Tirzépatide',sub:'Double agoniste GIP/GLP-1 (Mounjaro)',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le double agoniste GIP/GLP-1 — record de perte de poids (-22,5% en essai SURMOUNT).',
+chapters:['Au-delà du GLP-1','Mécanisme dual','Essais SURMOUNT','Comparatif sémaglutide','Protocole indicatif','Effets secondaires','Nutrition','Études','Stacks','FAQ']},
+
+{id:'retatrutide',name:'Rétatrutide',sub:'Triple agoniste GIP/GLP-1/Glucagon',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le triple agoniste — 3 récepteurs, record absolu de perte de poids en essai clinique.',
+chapters:['Le triple play','3 récepteurs','Phase 2 résultats','Comparatif','Protocole indicatif','Effets secondaires','Avenir','Études','Stacks','FAQ']},
+
+{id:'epithalon',name:'Épithalon',sub:'Peptide de longévité — Télomères',cat:'peptide',tags:['antiage','longevite'],price:4.99,
+desc:'Le peptide de l\'immortalité — active la télomérase, rallonge les télomères, école Khavinson.',
+chapters:['Télomères et vieillissement','Découverte','Mécanisme','Essais Khavinson','Protocole indicatif','Conservation','Effets secondaires','Études','Stacks longévité','FAQ']},
+
+{id:'cjc-ipamorelin',name:'CJC-1295 + Ipamorelin',sub:'Stack hormone de croissance',cat:'peptide',tags:['gh'],price:4.99,
+desc:'Le combo GH par excellence — sécrétagogue + GHRH pour une libération pulsatile optimale.',
+chapters:['L\'axe GH','CJC-1295 : mécanisme','Ipamorelin : mécanisme','Synergie','Protocole indicatif','Reconstitution','Effets secondaires','vs HGH exogène','Études','FAQ']},
+
+{id:'selank',name:'Selank',sub:'Peptide anxiolytique nootropique',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'L\'anxiolytique peptidique sans accoutumance — GABA, BDNF, anti-stress cognitif.',
+chapters:['Anxiété et peptides','Découverte','Mécanismes GABA/BDNF','Applications','Voie nasale','Protocole indicatif','Effets secondaires','vs benzodiazépines','Études','FAQ']},
+
+{id:'mots-c',name:'MOTS-c',sub:'Peptide mitochondrial — Exercice mimétique',cat:'peptide',tags:['longevite'],price:4.99,
+desc:'Le peptide de l\'exercice — mime les bienfaits du sport au niveau cellulaire, AMPK, métabolisme.',
+chapters:['Mitochondries et vieillissement','Découverte','Mécanisme AMPK','Exercice mimétique','Protocole indicatif','Effets secondaires','Études','vs Metformine','Stacks','FAQ']},
+
+{id:'dsip',name:'DSIP',sub:'Delta Sleep Inducing Peptide',cat:'peptide',tags:['sommeil'],price:4.99,
+desc:'Le peptide du sommeil profond — restaure l\'architecture du sommeil, ondes delta.',
+chapters:['Le sommeil profond','Découverte','Mécanismes','Applications','Protocole indicatif','Effets secondaires','vs mélatonine','Études','Stacks sommeil','FAQ']},
+
+{id:'ss-31',name:'SS-31',sub:'Elamipretide — Peptide mitochondrial',cat:'peptide',tags:['longevite','antiage'],price:4.99,
+desc:'Le protecteur mitochondrial — cible la cardiolipine, restaure la fonction énergétique cellulaire.',
+chapters:['Mitochondries et énergie','Mécanisme cardiolipine','Applications','Myopathie de Barth','Protocole indicatif','Effets secondaires','Études','vs CoQ10','Stacks','FAQ']},
+
+{id:'pt-141',name:'PT-141',sub:'Bremelanotide — Santé sexuelle',cat:'peptide',tags:['sexual'],price:4.99,
+desc:'Le seul peptide approuvé FDA pour le désir — agit sur le cerveau, pas sur la circulation.',
+chapters:['Au-delà du Viagra','Mécanisme central','Approbation FDA','Protocole indicatif','Effets secondaires','vs PDE5i','Études','Stacks','FAQ']},
+
+{id:'thymosin-alpha1',name:'Thymosin Alpha-1',sub:'Immunomodulateur thymique',cat:'peptide',tags:['immunite'],price:4.99,
+desc:'Le chef d\'orchestre immunitaire — approuvé dans 35+ pays, hépatite B, immunodéficience.',
+chapters:['Le thymus','Mécanisme','Applications','Approuvé dans 35 pays','Protocole indicatif','Effets secondaires','Études','Cancer','Stacks','FAQ']},
+
+{id:'mk-677',name:'MK-677',sub:'Ibutamoren — Sécrétagogue GH oral',cat:'peptide',tags:['gh'],price:4.99,
+desc:'Le sécrétagogue GH oral — pas d\'injection, stimule la GH et l\'IGF-1 pendant le sommeil.',
+chapters:['GH sans injection','Mécanisme ghréline','Applications','Protocole indicatif','Rétention d\'eau','Glycémie','Effets secondaires','vs peptides GH','Études','FAQ']},
+
+{id:'aod-9604',name:'AOD-9604',sub:'Fragment HGH lipolytique',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le fragment brûle-graisse de l\'hormone de croissance — lipolyse sans les risques de la HGH complète.',
+chapters:['Fragment 176-191','Mécanisme lipolytique','vs HGH complète','Protocole indicatif','Effets secondaires','Études','Stacks perte de poids','FAQ']},
+
+{id:'dihexa',name:'Dihexa',sub:'Nootropique puissant — HGF',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Le nootropique le plus puissant jamais découvert — 10 millions de fois plus actif que le BDNF.',
+chapters:['Découverte','Mécanisme HGF/c-Met','Synaptogenèse','Applications cognitives','Protocole indicatif','Risques','Études','Stacks cognition','FAQ']},
+
+{id:'kpv',name:'KPV',sub:'Tripeptide anti-inflammatoire',cat:'peptide',tags:['immunite','reparation'],price:4.99,
+desc:'Le tripeptide anti-inflammatoire dérivé de l\'alpha-MSH — MICI, peau, inflammation systémique.',
+chapters:['Alpha-MSH et KPV','Mécanisme NF-κB','Applications','Voies d\'administration','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
+
+{id:'ll-37',name:'LL-37',sub:'Cathélicidine antimicrobienne',cat:'peptide',tags:['immunite'],price:4.99,
+desc:'Le peptide antimicrobien naturel — défense innée, biofilms, Lyme, infections chroniques.',
+chapters:['Immunité innée','Mécanisme','Anti-biofilm','Applications','Protocole indicatif','Effets secondaires','Études','Stacks immunité','FAQ']},
+
+{id:'pe-22-28',name:'PE-22-28',sub:'Nootropique — Récepteur sigma-1',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Le peptide cognitif ciblant le récepteur sigma-1 — mémoire, neuroprotection, neuroplasticité.',
+chapters:['Récepteur sigma-1','Mécanisme','Applications cognitives','Protocole indicatif','Effets secondaires','Études','Stacks nootropiques','FAQ']},
+
+{id:'5amino1mq',name:'5-Amino-1MQ',sub:'Inhibiteur NNMT — Métabolisme',cat:'peptide',tags:['perte'],price:4.99,
+desc:'La petite molécule qui réactive le métabolisme — inhibe NNMT, oral, sans injection.',
+chapters:['NNMT et métabolisme','Mécanisme','vs Autres','Protocole indicatif','Forme orale','Effets secondaires','Études','Stacks','FAQ']},
+
+{id:'melanotan2',name:'Melanotan II',sub:'Bronzage et libido',cat:'peptide',tags:['beaute','sexual'],price:4.99,
+desc:'Le peptide du bronzage sans UV — activation mélanocytes + effets sur la libido.',
+chapters:['Mélanocortines','Mécanisme MC1R/MC4R','Bronzage','Libido','Protocole indicatif','Risques (naevi)','Effets secondaires','Études','FAQ']},
+
+{id:'cerebrolysin',name:'Cerebrolysin',sub:'Neuropeptides porcins',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Le cocktail neurotrophique — 50+ ans d\'utilisation clinique, AVC, Alzheimer, TBI.',
+chapters:['Origine','Composition','Mécanismes BDNF/NGF','Applications cliniques','Protocole indicatif','Effets secondaires','Études (30 000+ patients)','Stacks','FAQ']},
+
+{id:'follistatin344',name:'Follistatin 344',sub:'Inhibiteur myostatine',cat:'peptide',tags:['muscle'],price:4.99,
+desc:'Le peptide anti-myostatine — libère le frein génétique sur la croissance musculaire.',
+chapters:['Myostatine et muscle','Mécanisme','Follistatin 315 vs 344','Protocole indicatif','Risques','Études','Stacks muscle','FAQ']},
+
+{id:'kisspeptin',name:'Kisspeptin',sub:'Régulateur axe HPG',cat:'peptide',tags:['sexual'],price:4.99,
+desc:'Le peptide qui commande la fertilité — active GnRH, régule testostérone et œstrogènes.',
+chapters:['Axe HPG','Mécanisme Kiss1R','Fertilité','Applications','Protocole indicatif','Effets secondaires','Études','FAQ']},
+
+{id:'vip',name:'VIP',sub:'Vasoactive Intestinal Peptide',cat:'peptide',tags:['immunite'],price:4.99,
+desc:'Le peptide vasoactif intestinal — CIRS/mold illness, neuroprotection, régulation immunitaire.',
+chapters:['Découverte','Mécanisme','CIRS et moisissures','Protocole Shoemaker','Voie nasale','Effets secondaires','Études','FAQ']},
+
+{id:'oxytocin',name:'Ocytocine',sub:'L\'hormone de l\'amour',cat:'peptide',tags:['cognition','sexual'],price:4.99,
+desc:'Bien plus que l\'hormone de l\'amour — confiance, lien social, anti-stress, régénération.',
+chapters:['Au-delà de l\'amour','Mécanismes','Confiance (Kosfeld 2005)','Anti-stress','Cardioprotection','Cognition sociale','Méthodes naturelles','Études','FAQ']},
+
+{id:'pinealon',name:'Pinealon',sub:'Biorégulateur pinéal (Glu-Asp-Arg)',cat:'peptide',tags:['sommeil','antiage'],price:4.99,
+desc:'Le tripeptide biorégulateur russe — restaure la glande pinéale et la production de mélatonine.',
+chapters:['Glande pinéale','Biorégulateurs Khavinson','Mécanisme','vs Mélatonine','Protocole indicatif','Effets secondaires','Études','Stacks sommeil','FAQ']},
+
+{id:'igf1-lr3',name:'IGF-1 LR3',sub:'Insulin-like Growth Factor longue durée',cat:'peptide',tags:['muscle','gh'],price:4.99,
+desc:'La version longue durée de l\'IGF-1 — hyperplasie musculaire, nouvelles fibres permanentes.',
+chapters:['Axe GH/IGF-1','Structure LR3','Hyperplasie vs hypertrophie','Protocole indicatif','Risques (hypoglycémie)','Interdit WADA','Études','Stacks','FAQ']},
+
+{id:'tesofensine',name:'Tesofensine',sub:'Triple inhibiteur recaptage',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le triple inhibiteur dopamine/sérotonine/noradrénaline — découverte accidentelle, -12,8% en 24 sem.',
+chapters:['Découverte accidentelle','Mécanisme triple','Essai TIPO-1','vs GLP-1','Forme orale','Interactions ISRS','Effets secondaires','Études','FAQ']},
+
+{id:'tesamorelin',name:'Tesamorelin',sub:'Analogue GHRH approuvé FDA',cat:'peptide',tags:['gh','perte'],price:4.99,
+desc:'Le seul analogue GHRH approuvé FDA — graisse viscérale, foie gras, cognition chez les âgés.',
+chapters:['GHRH et GH','Approbation FDA','Graisse viscérale','Stéatose hépatique','Cognition (Baker 2019)','Protocole indicatif','Effets secondaires','Études','FAQ']},
+
+{id:'humanin',name:'Humanin',sub:'Peptide mitochondrial neuroprotecteur',cat:'peptide',tags:['longevite','cognition'],price:4.99,
+desc:'Découvert dans un cerveau résistant à l\'Alzheimer — anti-apoptose, centenaires, cardioprotection.',
+chapters:['Découverte (Hashimoto 2001)','Mécanisme JAK2/STAT3','Centenaires','Cardioprotection','vs MOTS-c','Protocole indicatif','Études','Stacks longévité','FAQ']},
+
+{id:'snap8',name:'Snap-8',sub:'Octapeptide anti-rides topique',cat:'peptide',tags:['beaute'],price:4.99,
+desc:'Le "Botox topique" — inhibition SNARE, rides d\'expression -63% en 28 jours.',
+chapters:['Vieillissement cutané','Mécanisme SNARE','Rides -63%','vs Botox/Argireline','Routine matin/soir','Recette DIY','Études','FAQ']},
+
+{id:'p21',name:'P21',sub:'Nootropique BDNF — Dérivé CNTF',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Le dérivé CNTF sans les effets secondaires — BDNF, neurogenèse hippocampique, anti-Alzheimer.',
+chapters:['CNTF et P21','Mécanisme BDNF','Neurogenèse','Anti-amyloïde','vs Semax/Selank','Protocole indicatif','Études','Stacks cognition','FAQ']},
+
+{id:'pps',name:'Pentosan Polysulfate',sub:'Régénérateur de cartilage',cat:'peptide',tags:['reparation'],price:4.99,
+desc:'Le régénérateur de cartilage — 40 ans en vétérinaire, FDA pour cystite, anti-arthrose.',
+chapters:['Cartilage et arthrose','Mécanisme','40 ans de données','Ghosh 1992','Alerte rétinienne','Protocole indicatif','Études','Stacks articulaires','FAQ']},
+
+{id:'thymalin',name:'Thymalin',sub:'Biorégulateur thymique Khavinson',cat:'peptide',tags:['immunite','longevite'],price:4.99,
+desc:'Le biorégulateur thymique — 15 millions de patients, essai 15 ans (mortalité -50%).',
+chapters:['Le thymus','École Khavinson','Essai 15 ans','Restauration CD4/CD8','vs Thymosin Alpha-1','Protocole indicatif','Études','Stacks longévité','FAQ']},
+
+{id:'matrixyl',name:'Matrixyl 3000',sub:'Peptide signal collagène topique',cat:'peptide',tags:['beaute'],price:4.99,
+desc:'Le peptide matrikine — ordonne +100% de collagène, 2 composants complémentaires.',
+chapters:['Matrikines','Mécanisme signal','Collagène +100%','vs Rétinol','Routine complète','Recette DIY','Compatible peau sensible','Études','FAQ']},
+
+{id:'liraglutide',name:'Liraglutide',sub:'GLP-1 quotidien (Saxenda/Victoza)',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le premier GLP-1 quotidien — 15 ans de recul, cardioprotection, approuvé adolescents 12+.',
+chapters:['Premier GLP-1','Programme SCALE','LEADER (cardio)','Approuvé 12+','vs Sémaglutide','Titration','Effets secondaires','Études','FAQ']},
+
+{id:'hexarelin',name:'Hexarelin',sub:'GHRP le plus puissant',cat:'peptide',tags:['gh'],price:4.99,
+desc:'Le GHRP le plus puissant — libération massive de GH, cardioprotecteur, désensibilisation rapide.',
+chapters:['GHRP famille','Puissance maximale','Cardioprotection','Désensibilisation','Protocole indicatif','Effets secondaires','Études','Stacks GH','FAQ']},
+
+{id:'ghrp2-ghrp6',name:'GHRP-2 & GHRP-6',sub:'Les classiques sécrétagogues GH',cat:'peptide',tags:['gh'],price:4.99,
+desc:'Les deux classiques comparés — GHRP-2 (sélectif) vs GHRP-6 (appétit), combinaison GHRH+GHRP.',
+chapters:['GHRP-2 vs GHRP-6','Mécanismes','Faim (ghréline)','Combo GHRH+GHRP','Protocole indicatif','Effets secondaires','Études','Stacks','FAQ']},
+
+{id:'mod-grf',name:'Mod GRF 1-29',sub:'Analogue GHRH courte action',cat:'peptide',tags:['gh'],price:4.99,
+desc:'L\'analogue GHRH à courte action — pulsatilité préservée, DAC vs sans DAC.',
+chapters:['GHRH et pulsatilité','Structure modifiée','DAC vs sans DAC','Combo avec GHRP','Protocole indicatif','Effets secondaires','Études','FAQ']},
+
+{id:'syn-ake',name:'Syn-Ake',sub:'Venin de serpent anti-rides',cat:'peptide',tags:['beaute'],price:4.99,
+desc:'Le tripeptide "venin de serpent" — blocage post-synaptique nAChR, anti-rides expression.',
+chapters:['Inspiration venin','Mécanisme nAChR','Applications','vs Botox','Routine topique','Études','Stacks beauté','FAQ']},
+
+{id:'leuphasyl',name:'Leuphasyl',sub:'Amplificateur anti-rides',cat:'peptide',tags:['beaute'],price:4.99,
+desc:'L\'amplificateur de Snap-8 (+25%) — protocole Quad Block pour rides d\'expression.',
+chapters:['Pentapeptide','Mécanisme enképhaline','Synergie Snap-8','Quad Block','Routine','Études','FAQ']},
+
+{id:'survodutide',name:'Survodutide',sub:'Double GLP-1/Glucagon — Stéatose',cat:'peptide',tags:['perte'],price:4.99,
+desc:'Le double agoniste champion de la stéatose hépatique — résolution MASH -86%.',
+chapters:['GLP-1 + Glucagon','Mécanisme dual','Stéatose -86%','Phase 2','vs Tirzépatide','Effets secondaires','Études','FAQ']},
+
+{id:'orforglipron',name:'Orforglipron',sub:'GLP-1 100% oral non-peptidique',cat:'peptide',tags:['perte'],price:4.99,
+desc:'La fin des injections GLP-1 — première petite molécule orale agoniste GLP-1R.',
+chapters:['Révolution orale','Non-peptidique','Essais Phase 2','vs Sémaglutide oral','Protocole','Effets secondaires','Études','FAQ']},
+
+{id:'cagrisema',name:'CagriSema',sub:'GLP-1 + Amyline — Record -22,7%',cat:'peptide',tags:['perte'],price:4.99,
+desc:'La combinaison GLP-1 + Amyline — record absolu de perte de poids, bat le tirzépatide.',
+chapters:['Sémaglutide + Cagrilintide','Amyline','Record -22,7%','vs Tirzépatide','Protocole','Effets secondaires','Études','FAQ']},
+
+{id:'thymosin-beta4',name:'Thymosin Beta-4',sub:'Molécule-mère complète (43 AA)',cat:'peptide',tags:['reparation'],price:4.99,
+desc:'La molécule-mère du TB-500 — 43 acides aminés complets, Nature 2004, régénération cardiaque.',
+chapters:['TB-4 complet vs TB-500','43 acides aminés','Nature 2004','Applications','Protocole indicatif','Effets secondaires','Études','FAQ']},
+
+{id:'bpc157-oral',name:'BPC-157 Oral',sub:'Forme arginate pour usage oral',cat:'peptide',tags:['reparation'],price:4.99,
+desc:'La forme orale stable du BPC-157 — idéale pour la santé gastro-intestinale sans injection.',
+chapters:['BPC-157 Arginate','Stabilité orale','Santé GI','vs Injectable','Protocole indicatif','Effets secondaires','Études','FAQ']},
+
+{id:'bioregulateurs',name:'Biorégulateurs Khavinson',sub:'Vilon, Cortagen, Livagen, Prostamax, Vesugen',cat:'peptide',tags:['longevite','antiage'],price:4.99,
+desc:'La cartographie complète des biorégulateurs russes — 5 peptides courts pour 5 organes.',
+chapters:['École Khavinson','Vilon (immunité)','Cortagen (cerveau)','Livagen (foie)','Prostamax (prostate)','Vesugen (vaisseaux)','Protocoles','Études','FAQ']},
+
+// BIEN-ÊTRE COLLECTION
+{id:'neuroscience-reussite',name:'Neuroscience pour créer sa réussite',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,best:true,
+desc:'Reprogramme ton cerveau pour le succès — neuroplasticité, habitudes, pensée positive fondée sur la science.',
+chapters:['Ton cerveau, ton allié','Neuroplasticité','Les biais cognitifs','Visualisation et RAS','Routine matinale','Gratitude et dopamine','Méditation','Objectifs SMART','Références scientifiques','Plan d\'action 30 jours']},
+
+{id:'decoder-comportement',name:'Décoder le comportement humain',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','relations'],price:7.99,
+desc:'Comprends les gens qui t\'entourent — langage corporel, motivations cachées, persuasion éthique.',
+chapters:['Les lois de la nature humaine','Empathie tactique','Langage corporel','Les 4 tempéraments','Narcissisme et toxicité','Persuasion éthique','Gestion des conflits','Leadership','Références','Exercices pratiques']},
+
+{id:'penser-millionnaire',name:'Penser comme un millionnaire',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','business'],price:7.99,
+desc:'Trouve ta vraie motivation et définis clairement ce que tu désires — et pourquoi tu le veux.',
+chapters:['Le mindset de la réussite','Tes vraies motivations','La clarté du désir','Les croyances limitantes','L\'environnement','Les habitudes des 1%','La discipline','Investir en soi','Références','Plan d\'action']},
+
+{id:'habitudes-constance',name:'Les bonnes habitudes et la constance',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,
+desc:'La réussite n\'est pas un objectif — c\'est mettre en place les bonnes habitudes pour avancer.',
+chapters:['Le pouvoir des habitudes','Le cycle habitude','Les micro-habitudes','La constance','L\'environnement','Le stacking','Les keystone habits','La discipline','Références','Tracker 30 jours']},
+
+{id:'manger-gras-maigrir',name:'Pourquoi manger gras pour maigrir ?',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition'],price:7.99,
+desc:'La science derrière les graisses saines — pourquoi le low-fat a échoué et comment bien manger.',
+chapters:['Le mythe du low-fat','Les types de graisses','Cétose et métabolisme','Les bonnes sources','Le ratio optimal','Recettes','Études cliniques','Erreurs courantes','Références','Plan alimentaire']},
+
+{id:'manger-sans-sucre',name:'Comment manger sans sucre ?',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition'],price:7.99,
+desc:'Élimine le sucre ajouté sans frustration — alternatives, recettes et science de l\'addiction.',
+chapters:['L\'addiction au sucre','Les sucres cachés','Alternatives naturelles','Lire les étiquettes','Sevrage progressif','Recettes sans sucre','Impact sur la peau','Énergie et humeur','Références','Plan 21 jours']},
+
+{id:'muscle-sous-glp1',name:'Éviter de perdre du muscle sous GLP-1',sub:'Collection Esprit Libre',cat:'bienetre',tags:['nutrition','sport'],price:7.99,
+desc:'Le guide essentiel pour préserver ta masse musculaire pendant un traitement GLP-1.',
+chapters:['Le problème musculaire','Protéines optimales','Résistance progressive','Timing des repas','Compléments','Études cliniques','Programme d\'entraînement','Erreurs courantes','Références','Plan semaine type']},
+
+{id:'protege-ton-temps',name:'Protège ton temps, ton attention',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','productivite'],price:7.99,
+desc:'Ton temps et ton attention sont tes ressources les plus précieuses — apprends à les protéger.',
+chapters:['L\'économie de l\'attention','Le deep work','La matrice d\'Eisenhower','Les voleurs de temps','Le batching','Les limites saines','La déconnexion','La productivité réelle','Références','Plan d\'action']},
+
+{id:'lancer-business',name:'Lancer son business à moindre coût',sub:'Collection Esprit Libre',cat:'bienetre',tags:['business'],price:7.99,
+desc:'Marketing digital, produits digitaux, TikTok Shop, UGC — lance ton activité sans gros budget.',
+chapters:['Le business digital','Trouver sa niche','Créer ses produits','Les plateformes','TikTok Shop','UGC e-commerce','Le marketing organique','Monétiser','Automatiser','Plan de lancement']},
+
+{id:'procrastination',name:'Contre la procrastination',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,
+desc:'Agis sur ton mindset — comprends l\'auto-sabotage et dépasse tes blocages.',
+chapters:['Pourquoi on procrastine','L\'auto-sabotage','La peur de l\'échec','Le perfectionnisme','La règle des 2 minutes','Le momentum','L\'accountability','Les récompenses','Références','Plan anti-procrastination']},
+
+{id:'dreamboard',name:'Comment faire un dreamboard',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset','manifestation'],price:7.99,
+desc:'Crée ta vision et manifeste ta réalité — la méthode scientifique du dreamboard.',
+chapters:['La visualisation créatrice','Le RAS (Réticulaire)','Définir tes objectifs','Choisir tes images','Construire ton board','Le placer stratégiquement','La routine quotidienne','Ajuster et évoluer','Références','Template MA VISION 2027']},
+];
+
+// ========== RENDER PRODUCTS ==========
+let currentFilter='all';
+let currentProduct=null;
+
+function filterCollection(cat,btn){
+currentFilter=cat;
+document.querySelectorAll('.coll-tab').forEach(t=>t.classList.remove('active'));
+if(btn) btn.classList.add('active');
+renderProducts();
+document.getElementById('collections')?.scrollIntoView({behavior:'smooth'});
+}
+
+function renderProducts(){
+const grid=document.getElementById('productsGrid');
+const filtered=currentFilter==='all'?ebooks:ebooks.filter(e=>e.cat===currentFilter||e.tags.includes(currentFilter));
+grid.innerHTML=filtered.map(e=>`
+<div class="product" onclick="openModal('${e.id}')">
+${e.best?'<div class="product-badge best">Best-seller</div>':''}
+<div class="product-cover" style="background:${e.cat==='bienetre'?'linear-gradient(135deg,#0B1D3A,#132D54)':'linear-gradient(135deg,#0A0A1E,#1A1A3A)'}">
+<div style="text-align:center;padding:20px">
+<div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;color:${e.cat==='bienetre'?'#2DD4BF':'#D4A843'};margin-bottom:8px;line-height:1.3">${e.name}</div>
+<div style="font-size:11px;color:#707090;margin-bottom:12px">${e.sub}</div>
+<div style="font-size:9px;color:#555;letter-spacing:2px">NEXTORA</div>
+</div>
+</div>
+<div class="product-info">
+<span class="product-badge ${e.cat}">${e.cat==='peptide'?'Peptide':e.cat==='bienetre'?'Bien-être':e.cat==='stack'?'Stack':e.cat==='guide'?'Guide':e.cat}</span>
+<h3>${e.name}</h3>
+<div class="sub">${e.sub}</div>
+<div class="product-bottom">
+<div class="product-price">${e.price.toFixed(2)} €</div>
+<button class="product-btn">Voir</button>
+</div>
+</div>
+</div>`).join('');
+}
+
+// ========== MODAL ==========
+function openModal(id){
+const e=ebooks.find(b=>b.id===id);
+if(!e) return;
+currentProduct=e;
+document.getElementById('modalTitle').textContent=e.name;
+document.getElementById('modalSub').textContent=e.sub;
+document.getElementById('modalDesc').textContent=e.desc;
+document.getElementById('modalPrice').textContent=e.price.toFixed(2)+' €';
+document.getElementById('modalChapters').innerHTML=e.chapters.map(c=>`<li>${c}</li>`).join('');
+document.getElementById('modalCover').style.background=e.cat==='bienetre'?'linear-gradient(135deg,#0B1D3A,#132D54)':'linear-gradient(135deg,#0A0A1E,#1A1A3A)';
+document.getElementById('modalCover').innerHTML=`<div style="text-align:center;padding:40px"><div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:800;color:${e.cat==='bienetre'?'#2DD4BF':'#D4A843'}">${e.name}</div><div style="font-size:13px;color:#707090;margin-top:8px">${e.sub}</div><div style="font-size:10px;color:#555;margin-top:16px;letter-spacing:3px">NEXTORA EBOOKS</div></div>`;
+document.getElementById('productModal').classList.add('active');
+document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+document.getElementById('productModal').classList.remove('active');
+document.body.style.overflow='';
+currentProduct=null;
+}
+
+// ========== STRIPE CHECKOUT ==========
+async function buyEbook(){
+if(!currentProduct) return;
+
+// Si la clé Stripe n'est pas configurée, affiche un message
+if(STRIPE_PK.includes('REMPLACE')){
+showToast('Configure ta clé Stripe dans le fichier index.html');
+return;
+}
+
+const btn=document.getElementById('modalBuy');
+btn.textContent='Redirection...';
+btn.disabled=true;
+
+try{
+const stripe=Stripe(STRIPE_PK);
+// En production, cet appel va vers ton API backend
+// Pour l'instant, on redirige vers un Stripe Payment Link
+const response=await fetch('/api/create-checkout',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+productId:currentProduct.id,
+productName:currentProduct.name,
+price:currentProduct.price,
+})
+});
+const session=await response.json();
+await stripe.redirectToCheckout({sessionId:session.id});
+}catch(err){
+// Fallback : lien direct Stripe Payment Link
+showToast('Paiement : configure ton backend Stripe ou utilise Stripe Payment Links');
+btn.textContent='Acheter maintenant';
+btn.disabled=false;
+}
+}
+
+// ========== UTILS ==========
+function showToast(msg){
+const t=document.getElementById('toast');
+t.textContent=msg;
+t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+function subscribeNewsletter(){
+const email=document.getElementById('emailInput').value;
+if(!email||!email.includes('@')){showToast('Entre un email valide');return}
+showToast('Merci ! Tu recevras nos prochains guides.');
+document.getElementById('emailInput').value='';
+}
+
+function toggleMenu(){
+const nav=document.querySelector('.header-nav');
+nav.style.display=nav.style.display==='flex'?'none':'flex';
+nav.style.flexDirection='column';
+nav.style.position='fixed';
+nav.style.top='64px';
+nav.style.left='0';
+nav.style.right='0';
+nav.style.background='rgba(6,6,18,0.98)';
+nav.style.padding='20px';
+nav.style.gap='16px';
+nav.style.borderBottom='1px solid rgba(212,168,67,0.1)';
+}
+
+function showLegal(type){
+const titles={cgv:'Conditions Générales de Vente',mentions:'Mentions Légales',confidentialite:'Politique de Confidentialité',disclaimer:'Avertissement Éducatif'};
+const contents={
+cgv:'Les ebooks NEXTORA sont des produits numériques téléchargeables. Conformément à l\'article L221-28 du Code de la consommation, le droit de rétractation ne s\'applique pas aux contenus numériques fournis sur un support immatériel dont l\'exécution a commencé avec l\'accord du consommateur.',
+mentions:'Éditeur : NEXTORA — Contact : via le site nextora.fr — Hébergement : Vercel Inc.',
+confidentialite:'Les données collectées (email pour la newsletter) sont utilisées uniquement pour l\'envoi d\'informations sur nos guides. Aucune donnée n\'est partagée avec des tiers. Conformément au RGPD, vous pouvez demander la suppression de vos données à tout moment.',
+disclaimer:'Les informations contenues dans nos ebooks sont fournies à titre strictement éducatif et informatif. Elles ne constituent en aucun cas un avis médical, pharmaceutique ou de santé. L\'auteur n\'est ni médecin, ni pharmacien, ni professionnel de santé. Consultez toujours un professionnel de santé qualifié avant toute démarche.'
+};
+document.getElementById('modalTitle').textContent=titles[type];
+document.getElementById('modalSub').textContent='';
+document.getElementById('modalDesc').textContent=contents[type];
+document.getElementById('modalChapters').innerHTML='';
+document.getElementById('modalCover').innerHTML='';
+document.getElementById('modalCover').style.display='none';
+document.querySelector('.modal-cta').style.display='none';
+document.getElementById('productModal').classList.add('active');
+document.body.style.overflow='hidden';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const target=document.querySelector(a.getAttribute('href'));
+if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
+});
+});
+
+// INIT
+renderProducts();
+</script>
+</body>
+</html>
