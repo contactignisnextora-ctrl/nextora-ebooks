@@ -330,7 +330,6 @@ img{max-width:100%;display:block}
 <script>
 // ========== STRIPE CONFIG ==========
 // REMPLACE PAR TA CLÉ PUBLIQUE STRIPE
-const STRIPE_PK = 'pk_live_REMPLACE_PAR_TA_CLE_STRIPE';
 
 // ========== EBOOK DATABASE ==========
 const ebooks = [
@@ -654,40 +653,18 @@ document.body.style.overflow='';
 currentProduct=null;
 }
 
-// ========== STRIPE CHECKOUT ==========
-async function buyEbook(){
+// ========== STRIPE PAYMENT LINKS ==========
+const STRIPE_LINKS={
+'bpc-157':'https://buy.stripe.com/aFa00jadBbwdc6L7dGa3u00',
+};
+
+function buyEbook(){
 if(!currentProduct) return;
-
-// Si la clé Stripe n'est pas configurée, affiche un message
-if(STRIPE_PK.includes('REMPLACE')){
-showToast('Configure ta clé Stripe dans le fichier index.html');
-return;
-}
-
-const btn=document.getElementById('modalBuy');
-btn.textContent='Redirection...';
-btn.disabled=true;
-
-try{
-const stripe=Stripe(STRIPE_PK);
-// En production, cet appel va vers ton API backend
-// Pour l'instant, on redirige vers un Stripe Payment Link
-const response=await fetch('/api/create-checkout',{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify({
-productId:currentProduct.id,
-productName:currentProduct.name,
-price:currentProduct.price,
-})
-});
-const session=await response.json();
-await stripe.redirectToCheckout({sessionId:session.id});
-}catch(err){
-// Fallback : lien direct Stripe Payment Link
-showToast('Paiement : configure ton backend Stripe ou utilise Stripe Payment Links');
-btn.textContent='Acheter maintenant';
-btn.disabled=false;
+const link=STRIPE_LINKS[currentProduct.id];
+if(link){
+window.open(link,'_blank');
+}else{
+showToast('Lien de paiement bientôt disponible pour cet ebook');
 }
 }
 
