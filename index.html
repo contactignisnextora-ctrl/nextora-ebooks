@@ -194,7 +194,7 @@ img{max-width:100%;display:block}
 <a href="#collections" class="btn-primary">Découvrir les collections</a>
 </div>
 <div class="hero-stats">
-<div class="hero-stat"><div class="num" id="statBooks">66</div><div class="label">Ebooks</div></div>
+<div class="hero-stat"><div class="num" id="statBooks">73</div><div class="label">Ebooks</div></div>
 <div class="hero-stat"><div class="num">4</div><div class="label">Langues</div></div>
 <div class="hero-stat"><div class="num">à partir de 4,99€</div><div class="label">Prix accessible</div></div>
 </div>
@@ -548,6 +548,34 @@ chapters:['BPC-157 Arginate','Stabilité orale','Santé GI','vs Injectable','Pro
 desc:'La cartographie complète des biorégulateurs russes — 5 peptides courts pour 5 organes.',
 chapters:['École Khavinson','Vilon (immunité)','Cortagen (cerveau)','Livagen (foie)','Prostamax (prostate)','Vesugen (vaisseaux)','Protocoles','Études','FAQ']},
 
+{id:'semax',name:'Semax',sub:'Nootropique neuroprotecteur ACTH(4-10)',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Le peptide nootropique russe — BDNF, NGF, neuroprotection, mémoire et concentration.',
+chapters:['Découverte','Mécanisme BDNF/NGF','Applications cognitives','Voie nasale','Protocole indicatif','Effets secondaires','vs Selank','Études','Stacks cognition','FAQ']},
+
+{id:'glp1-naturel',name:'GLP-1 Naturel',sub:'Booster son GLP-1 sans injection',cat:'peptide',tags:['perte','nutrition'],price:4.99,
+desc:'Les stratégies naturelles pour augmenter ton GLP-1 endogène — alimentation, exercice, compléments.',
+chapters:['Le système GLP-1','Aliments activateurs','Fibres et prébiotiques','Exercice et GLP-1','Compléments','Berberine','Yerba maté','Routine quotidienne','Études','FAQ']},
+
+{id:'nad-nmn',name:'NAD+ & NMN',sub:'Restaurer l\'énergie cellulaire',cat:'peptide',tags:['longevite','antiage'],price:4.99,
+desc:'Le guide complet NAD+ et NMN — longévité cellulaire, sirtuines, énergie mitochondriale.',
+chapters:['NAD+ et vieillissement','NMN vs NR','Sirtuines','Dosages','Voies d\'administration','Études David Sinclair','Effets secondaires','Stacks longévité','FAQ']},
+
+{id:'peptides-topiques',name:'Peptides Topiques',sub:'Guide complet des peptides pour la peau',cat:'peptide',tags:['beaute'],price:4.99,
+desc:'Tous les peptides topiques expliqués — GHK-Cu, Matrixyl, Snap-8, Argireline, routines complètes.',
+chapters:['Peau et peptides','Les familles','GHK-Cu topique','Matrixyl','Snap-8','Argireline','Leuphasyl','Syn-Ake','Routines complètes','FAQ']},
+
+{id:'peptides-femmes',name:'Peptides pour Femmes',sub:'Guide adapté à la physiologie féminine',cat:'peptide',tags:['beaute','sexual'],price:4.99,
+desc:'Les peptides adaptés aux femmes — hormones, beauté, libido, fertilité, ménopause.',
+chapters:['Physiologie féminine','Cycle et peptides','Beauté','Libido (PT-141)','Fertilité','Ménopause','Poids','Protocoles adaptés','Études','FAQ']},
+
+{id:'nootropiques',name:'Guide Nootropiques',sub:'Peptides pour le cerveau',cat:'peptide',tags:['cognition'],price:4.99,
+desc:'Tous les peptides nootropiques comparés — Semax, Selank, Dihexa, P21, Cerebrolysin.',
+chapters:['Cognition et peptides','Semax','Selank','Dihexa','P21','Cerebrolysin','PE-22-28','Stacks cognition','Comparatif','FAQ']},
+
+{id:'stacks-avances',name:'Stacks Avancés',sub:'Combinaisons optimisées de peptides',cat:'peptide',tags:['stack'],price:4.99,
+desc:'Les combinaisons avancées de peptides — stacks par objectif, synergies, timing, protocoles.',
+chapters:['Principes des stacks','Stack longévité','Stack performance','Stack beauté totale','Stack réparation','Stack cognition','Stack perte de poids','Timing','Sécurité','FAQ']},
+
 // BIEN-ÊTRE COLLECTION
 {id:'neuroscience-reussite',name:'Neuroscience pour créer sa réussite',sub:'Collection Esprit Libre',cat:'bienetre',tags:['mindset'],price:7.99,best:true,
 desc:'Reprogramme ton cerveau pour le succès — neuroplasticité, habitudes, pensée positive fondée sur la science.',
@@ -655,7 +683,81 @@ currentProduct=null;
 
 // ========== STRIPE PAYMENT LINKS ==========
 const STRIPE_LINKS={
+// Guide complet
+'peptides-decoded':'https://buy.stripe.com/dRm9ATbhF9o58UzeG8a3u01',
+// Stacks
+'wolverine':'https://buy.stripe.com/dRmcN54ThdElc6L0Pia3u0c',
+'glow':'https://buy.stripe.com/eVq3cv2L97fXdaPbtWa3u0d',
+'klow':'https://buy.stripe.com/3cI6oHgBZ7fXb2H7dGa3u0e',
+// Peptides
 'bpc-157':'https://buy.stripe.com/aFa00jadBbwdc6L7dGa3u00',
+'ghk-cu':'https://buy.stripe.com/dRm5kD1H5fMt3AfgOga3u02',
+'semaglutide':'https://buy.stripe.com/14AfZh4ThgQx0o38hKa3u03',
+'tb-500':'https://buy.stripe.com/28E5kDgBZdEl6Mr1Tma3u04',
+'epithalon':'https://buy.stripe.com/eVqeVdadBdEl7Qv55ya3u05',
+'cjc-ipamorelin':'https://buy.stripe.com/fZucN5bhF57P5IneG8a3u06',
+'selank':'https://buy.stripe.com/aFa6oHgBZgQx4Ej2Xqa3u07',
+'dsip':'https://buy.stripe.com/28E6oH4Th43Lgn1dC4a3u08',
+'retatrutide':'https://buy.stripe.com/6oU8wP1H557Pc6LbtWa3u09',
+'mots-c':'https://buy.stripe.com/aFadR999xbwdfiX8hKa3u0a',
+'pt-141':'https://buy.stripe.com/eVq7sLgBZbwdfiXfKca3u0f',
+'thymosin-alpha1':'https://buy.stripe.com/4gMcN5bhFas90o369Ca3u0g',
+'mk-677':'https://buy.stripe.com/28E6oH0D1eIp4Ej9lOa3u0h',
+'semax':'https://buy.stripe.com/28E9ATbhF0Rz2wb2Xqa3u0i',
+'dihexa':'https://buy.stripe.com/eVq14n2L957P7QvgOga3u0k',
+'kpv':'https://buy.stripe.com/28E4gz99x8k10o37dGa3u0l',
+'ll-37':'https://buy.stripe.com/00w9ATfxVeIp8UzeG8a3u0m',
+'tirzepatide':'https://buy.stripe.com/eVq3cv99x8k1eeTbtWa3u0n',
+'melanotan2':'https://buy.stripe.com/bJe3cv1H5cAh4EjfKca3u0p',
+'cerebrolysin':'https://buy.stripe.com/4gM6oH0D143LfiX41ua3u0q',
+'kisspeptin':'https://buy.stripe.com/6oUbJ1fxVas96Mr69Ca3u0s',
+'vip':'https://buy.stripe.com/5kQ00jadB2ZHb2Hcy0a3u0t',
+'oxytocin':'https://buy.stripe.com/8x200j71p2ZHgn141ua3u0u',
+'pinealon':'https://buy.stripe.com/dRm9AT71pfMt6Mr2Xqa3u0v',
+'igf1-lr3':'https://buy.stripe.com/7sY28retRcAh5IngOga3u0w',
+'tesofensine':'https://buy.stripe.com/28EbJ1dpN0RzdaPfKca3u0x',
+'tesamorelin':'https://buy.stripe.com/14AcN599x9o58Uz69Ca3u0y',
+'humanin':'https://buy.stripe.com/eVqdR90D19o54Ejcy0a3u0z',
+'snap8':'https://buy.stripe.com/fZu28rfxV1VD8Uz2Xqa3u0A',
+'p21':'https://buy.stripe.com/fZubJ10D12ZH7Qvcy0a3u0B',
+'pps':'https://buy.stripe.com/5kQeVddpN0Rz8UzfKca3u0C',
+'thymalin':'https://buy.stripe.com/00wcN53Pd9o52wbgOga3u0D',
+'matrixyl':'https://buy.stripe.com/cNi28rfxV43LfiXapSa3u0E',
+'liraglutide':'https://buy.stripe.com/aFabJ12L91VD4Ej55ya3u0F',
+'ghrp2-ghrp6':'https://buy.stripe.com/3cI3cvbhF9o56Mr55ya3u0G',
+'hexarelin':'https://buy.stripe.com/3cI7sL0D143L5In9lOa3u0H',
+'mod-grf':'https://buy.stripe.com/9B6aEXdpNcAh7Qv8hKa3u0I',
+'orforglipron':'https://buy.stripe.com/aFadR90D1eIp3Af69Ca3u0J',
+'leuphasyl':'https://buy.stripe.com/3cI8wP5Xl57P2wbapSa3u0K',
+'bpc157-oral':'https://buy.stripe.com/bJe3cv71pfMt4Ejcy0a3u0L',
+'bioregulateurs':'https://buy.stripe.com/5kQ28r85t43L1s741ua3u0M',
+'glp1-naturel':'https://buy.stripe.com/aFa7sLclJfMtb2HdC4a3u0N',
+'nad-nmn':'https://buy.stripe.com/28E7sLadB43LeeT8hKa3u0O',
+'peptides-topiques':'https://buy.stripe.com/6oU8wP99x9o55IndC4a3u0P',
+'peptides-femmes':'https://buy.stripe.com/9B628r2L98k10o30Pia3u0Q',
+'nootropiques':'https://buy.stripe.com/3cI5kDbhFbwd5InapSa3u0R',
+'stacks-avances':'https://buy.stripe.com/fZudR9dpNcAh0o3dC4a3u0S',
+'ss-31':'https://buy.stripe.com/eVqeVd1H543L2wbcy0a3u0b',
+'aod-9604':'https://buy.stripe.com/fZueVd71pcAhdaP55ya3u0j',
+'5amino1mq':'https://buy.stripe.com/5kQ9AT1H5dEl6Mr41ua3u0o',
+'follistatin344':'https://buy.stripe.com/9B63cv1H5dElc6LeG8a3u0r',
+'pe-22-28':'https://buy.stripe.com/cNi28rclJ0RzeeT0Pia3u17',
+'syn-ake':'https://buy.stripe.com/eVq00j5Xl43L1s7eG8a3u18',
+'survodutide':'https://buy.stripe.com/4gM8wPclJeIp9YDbtWa3u19',
+'cagrisema':'https://buy.stripe.com/aFaaEXfxV2ZH4Ej8hKa3u1a',
+'thymosin-beta4':'https://buy.stripe.com/8x2eVd0D1dEl5InapSa3u1b',
+// Bien-être
+'neuroscience-reussite':'https://buy.stripe.com/eVq4gzfxVgQx2wb1Tma3u0T',
+'decoder-comportement':'https://buy.stripe.com/7sY7sL1H5dEl4EjgOga3u0U',
+'penser-millionnaire':'https://buy.stripe.com/5kQ14n3Pd6bTfiX9lOa3u0V',
+'habitudes-constance':'https://buy.stripe.com/bJe8wPdpN0Rz4Ej7dGa3u0W',
+'manger-gras-maigrir':'https://buy.stripe.com/fZu28rdpNfMt9YD69Ca3u0X',
+'manger-sans-sucre':'https://buy.stripe.com/4gM3cv4Th9o5daP0Pia3u0Y',
+'muscle-sous-glp1':'https://buy.stripe.com/00w9AT71pas93Afcy0a3u0Z',
+'protege-ton-temps':'https://buy.stripe.com/fZu5kD0D1dEl7QvfKca3u10',
+'lancer-business':'https://buy.stripe.com/bJe9AT1H56bTb2H41ua3u11',
+'procrastination':'https://buy.stripe.com/9B63cv4Thas9c6L2Xqa3u12',
+'dreamboard':'https://buy.stripe.com/4gMbJ1gBZ9o5eeT1Tma3u13',
 };
 
 function buyEbook(){
