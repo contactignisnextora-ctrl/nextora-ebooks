@@ -171,6 +171,19 @@ img{max-width:100%;display:block}
 </head>
 <body>
 
+<!-- PROTECTION PAR MOT DE PASSE -->
+<div id="pw-gate" style="position:fixed;inset:0;z-index:99999;background:#060612;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Montserrat','Segoe UI',system-ui,sans-serif">
+<div style="text-align:center;max-width:400px;padding:40px">
+<div style="font-size:40px;margin-bottom:16px">&#128274;</div>
+<h1 style="color:#D4A843;font-size:24px;margin-bottom:8px;letter-spacing:1px">NEXTORA</h1>
+<p style="color:#B0B0C8;font-size:14px;margin-bottom:32px">Site en maintenance<br>Accès réservé</p>
+<input id="pw-input" type="password" placeholder="Mot de passe" style="width:100%;padding:14px 20px;background:#0E0E24;border:1px solid rgba(212,168,67,0.3);border-radius:12px;color:#F5F5F5;font-size:16px;outline:none;text-align:center;margin-bottom:16px" onkeydown="if(event.key==='Enter')document.getElementById('pw-btn').click()">
+<button id="pw-btn" onclick="if(document.getElementById('pw-input').value==='Nextora2027'){document.getElementById('pw-gate').style.display='none';sessionStorage.setItem('pw-ok','1')}else{document.getElementById('pw-err').style.display='block'}" style="width:100%;padding:14px;background:linear-gradient(135deg,#D4A843,#C49835);border:none;border-radius:12px;color:#060612;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:0.5px">Accéder</button>
+<p id="pw-err" style="display:none;color:#F87171;margin-top:12px;font-size:13px">Mot de passe incorrect</p>
+</div>
+</div>
+<script>if(sessionStorage.getItem('pw-ok')==='1')document.getElementById('pw-gate').style.display='none';</script>
+
 <!-- HEADER -->
 <header class="header">
 <div class="header-left">
