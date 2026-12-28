@@ -105,6 +105,33 @@ img{max-width:100%;display:block}
 .app-cta-text p{font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:20px}
 .app-cta-preview{flex:0 0 280px;height:400px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid rgba(212,168,67,0.1);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--txt3);font-size:13px}
 
+/* REVIEWS */
+.reviews-section{margin-top:60px}
+.reviews-header{text-align:center;margin-bottom:32px}
+.reviews-header h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.reviews-header p{font-size:14px;color:var(--txt2)}
+.reviews-stats{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.reviews-avg{text-align:center}
+.reviews-avg .big{font-size:48px;font-weight:800;color:var(--gold)}
+.reviews-avg .stars{font-size:24px;color:var(--gold);margin:4px 0}
+.reviews-avg .count{font-size:13px;color:var(--txt3)}
+.reviews-bars{flex:0 0 220px}
+.reviews-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:var(--txt3)}
+.reviews-bar{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.reviews-bar-fill{height:100%;background:var(--gold);border-radius:3px}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.review-card{background:var(--bg2);border:1px solid rgba(212,168,67,0.08);border-radius:var(--radius);padding:20px;transition:border-color .3s}
+.review-card:hover{border-color:rgba(212,168,67,0.2)}
+.review-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.review-author{font-weight:700;font-size:14px}
+.review-date{font-size:11px;color:var(--txt3)}
+.review-stars{color:var(--gold);font-size:14px;margin-bottom:8px}
+.review-product{display:inline-block;padding:3px 8px;background:rgba(212,168,67,0.1);border-radius:4px;font-size:11px;color:var(--gold);margin-bottom:10px}
+.review-text{font-size:13px;color:var(--txt2);line-height:1.6}
+.reviews-more{text-align:center;margin-top:24px}
+.reviews-more button{padding:10px 28px;background:transparent;border:1px solid var(--gold);border-radius:var(--radius-sm);color:var(--gold);font-size:14px;font-weight:600;cursor:pointer;transition:all .3s}
+.reviews-more button:hover{background:rgba(212,168,67,0.1)}
+
 /* NEWSLETTER */
 .newsletter{background:var(--bg2);border:1px solid rgba(212,168,67,0.1);border-radius:var(--radius);padding:48px;text-align:center;margin-top:60px}
 .newsletter h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px}
@@ -265,6 +292,17 @@ img{max-width:100%;display:block}
 </div>
 </section>
 
+
+<!-- AVIS CLIENTS -->
+<section class="section reviews-section" id="reviewsSection">
+<div class="reviews-header">
+<h2>Ce que disent nos lecteurs</h2>
+<p>Des centaines de lecteurs nous font confiance</p>
+</div>
+<div class="reviews-stats" id="reviewsStats"></div>
+<div class="reviews-grid" id="reviewsGrid"></div>
+<div class="reviews-more" id="reviewsMore"></div>
+</section>
 
 <!-- NEWSLETTER -->
 <section class="section">
@@ -469,8 +507,48 @@ if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
 });
 });
 
+// ========== AVIS CLIENTS ==========
+let reviewsShown = 6;
+
+function renderReviews(){
+const visible = (typeof reviews !== 'undefined' ? reviews : []).filter(r=>r.visible);
+if(!visible.length) {document.getElementById('reviewsSection').style.display='none';return}
+const avg = (visible.reduce((s,r)=>s+r.rating,0)/visible.length).toFixed(1);
+const counts = [0,0,0,0,0];
+visible.forEach(r=>counts[r.rating-1]++);
+document.getElementById('reviewsStats').innerHTML=`
+<div class="reviews-avg">
+<div class="big">${avg}</div>
+<div class="stars">${'★'.repeat(Math.round(avg))}${'☆'.repeat(5-Math.round(avg))}</div>
+<div class="count">${visible.length} avis vérifiés</div>
+</div>
+<div class="reviews-bars">
+${[5,4,3,2,1].map(n=>{const pct=visible.length?(counts[n-1]/visible.length*100):0;return `<div class="reviews-bar-row"><span>${n}★</span><div class="reviews-bar"><div class="reviews-bar-fill" style="width:${pct}%"></div></div><span>${counts[n-1]}</span></div>`}).join('')}
+</div>`;
+const toShow = visible.slice(0, reviewsShown);
+document.getElementById('reviewsGrid').innerHTML = toShow.map(r=>{
+const d = new Date(r.date);
+const dateStr = d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+return `<div class="review-card">
+<div class="review-top"><span class="review-author">${r.name}</span><span class="review-date">${dateStr}</span></div>
+<div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+<div class="review-product">${r.product}</div>
+<div class="review-text">${r.text}</div>
+</div>`;}).join('');
+const moreEl = document.getElementById('reviewsMore');
+if(reviewsShown < visible.length){
+moreEl.innerHTML=`<button onclick="showMoreReviews()">Voir plus d'avis (${visible.length - reviewsShown} restants)</button>`;
+}else{moreEl.innerHTML='';}
+}
+
+function showMoreReviews(){
+reviewsShown += 6;
+renderReviews();
+}
+
 // INIT
 renderProducts();
+renderReviews();
 </script>
 </body>
 </html>

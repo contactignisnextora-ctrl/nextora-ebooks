@@ -130,6 +130,7 @@ tr:hover{background:rgba(212,168,67,0.03)}
 <a class="active" onclick="showPage('dashboard')">📊 Tableau de bord</a>
 <a onclick="showPage('products')">📚 Produits</a>
 <a onclick="showPage('stripe')">💳 Liens Stripe</a>
+<a onclick="showPage('reviews')">⭐ Avis clients</a>
 <a href="/" target="_blank">🌐 Voir le site</a>
 </nav>
 <div class="sidebar-stats">
@@ -189,6 +190,23 @@ Dernière modif : <span id="sideDate">-</span>
 <table>
 <thead><tr><th>Ebook</th><th>Lien Stripe</th><th>Statut</th><th>Actions</th></tr></thead>
 <tbody id="stripeTable"></tbody>
+</table>
+</div>
+</div>
+
+<!-- REVIEWS PAGE -->
+<div id="pageReviews" style="display:none">
+<div class="topbar">
+<h2>Avis clients (<span id="reviewCount">0</span>)</h2>
+<div class="topbar-actions">
+<button class="btn btn-gold" onclick="openReviewModal()">+ Ajouter un avis</button>
+</div>
+</div>
+<p style="color:var(--txt2);font-size:14px;margin-bottom:20px">Gère les avis affichés sur le site. Les avis masqués ne sont pas visibles par les visiteurs.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Auteur</th><th>Note</th><th>Produit</th><th>Avis</th><th>Date</th><th>Visible</th><th>Actions</th></tr></thead>
+<tbody id="reviewTable"></tbody>
 </table>
 </div>
 </div>
@@ -289,6 +307,52 @@ Dernière modif : <span id="sideDate">-</span>
 </div>
 </div>
 
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+<div class="modal" style="max-width:550px">
+<div class="modal-header">
+<h3 id="reviewModalTitle">Ajouter un avis</h3>
+<button class="modal-close" onclick="closeReviewModal()">✕</button>
+</div>
+<div class="modal-body">
+<div class="form-row">
+<div class="form-group">
+<label>Nom de l'auteur</label>
+<input type="text" id="frName" placeholder="ex: Sophie L.">
+</div>
+<div class="form-group">
+<label>Note (1-5)</label>
+<select id="frRating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Produit</label>
+<input type="text" id="frProduct" placeholder="ex: BPC-157">
+</div>
+<div class="form-group">
+<label>Date</label>
+<input type="date" id="frDate">
+</div>
+</div>
+<div class="form-group">
+<label>Texte de l'avis</label>
+<textarea id="frText" rows="3" placeholder="L'avis du client..."></textarea>
+</div>
+<div class="form-group" style="display:flex;align-items:center;gap:8px">
+<input type="checkbox" id="frVisible" checked> <label for="frVisible" style="margin:0;font-size:13px">Visible sur le site</label>
+</div>
+</div>
+<div class="modal-footer">
+<button class="btn btn-outline" id="btnDeleteReview" onclick="deleteReview()" style="display:none;color:var(--red);border-color:var(--red)">Supprimer</button>
+<div style="display:flex;gap:8px">
+<button class="btn btn-outline" onclick="closeReviewModal()">Annuler</button>
+<button class="btn btn-gold" onclick="saveReview()">Enregistrer</button>
+</div>
+</div>
+</div>
+</div>
+
 <!-- TOAST -->
 <div id="toast" style="position:fixed;bottom:24px;right:24px;padding:14px 24px;background:var(--bg3);border:1px solid rgba(52,211,153,0.3);border-radius:10px;color:var(--green);font-size:14px;font-weight:600;z-index:600;transform:translateY(80px);opacity:0;transition:all .3s"></div>
 
@@ -296,6 +360,7 @@ Dernière modif : <span id="sideDate">-</span>
 <script>
 let localEbooks=[...ebooks];
 let localStripe={...STRIPE_LINKS};
+let localReviews=(typeof reviews!=='undefined')?reviews.map(r=>({...r})):[];
 let editingId=null;
 let editingStripeId=null;
 
@@ -321,7 +386,9 @@ document.querySelectorAll('.sidebar-nav a').forEach(a=>a.classList.remove('activ
 event.target.classList.add('active');
 document.getElementById('pageDashboard').style.display=page==='dashboard'||page==='products'?'':'none';
 document.getElementById('pageStripe').style.display=page==='stripe'?'':'none';
+document.getElementById('pageReviews').style.display=page==='reviews'?'':'none';
 if(page==='stripe') renderStripeTable();
+if(page==='reviews') renderReviewTable();
 }
 
 function refreshAll(){
@@ -509,7 +576,18 @@ out+="'"+k+"':'"+localStripe[k]+"'";
 if(i<keys.length-1) out+=',';
 out+='\n';
 });
-out+='};\n';
+out+='};\n\n';
+
+out+='// ========== AVIS CLIENTS ==========\n';
+out+='const reviews = [\n';
+localReviews.forEach((r,i)=>{
+let line=JSON.stringify(r);
+line=line.replace(/"(\w+)":/g,'$1:');
+out+=line;
+if(i<localReviews.length-1) out+=',';
+out+='\n';
+});
+out+='];\n';
 return out;
 }
 
@@ -534,8 +612,95 @@ t.style.opacity='1';
 setTimeout(()=>{t.style.transform='translateY(80px)';t.style.opacity='0'},3000);
 }
 
+// ========== REVIEWS ==========
+let editingReviewIdx=-1;
+
+function renderReviewTable(){
+document.getElementById('reviewCount').textContent=localReviews.length;
+const tbody=document.getElementById('reviewTable');
+tbody.innerHTML=localReviews.map((r,i)=>{
+const stars='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+const d=new Date(r.date);
+const dateStr=d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+return `<tr style="${r.visible?'':'opacity:.5'}">
+<td><strong>${r.name}</strong></td>
+<td style="color:var(--gold)">${stars}</td>
+<td style="font-size:12px">${r.product}</td>
+<td style="font-size:12px;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.text}</td>
+<td style="font-size:12px">${dateStr}</td>
+<td>${r.visible?'<span style="color:var(--green)">✓</span>':'<span style="color:var(--red)">✗</span>'}</td>
+<td style="white-space:nowrap">
+<button class="btn btn-outline btn-sm" onclick="editReview(${i})">Modifier</button>
+<button class="btn btn-sm" style="padding:5px 10px;font-size:11px;background:transparent;border:1px solid ${r.visible?'var(--red)':'var(--green)'};color:${r.visible?'var(--red)':'var(--green)'};border-radius:6px;cursor:pointer" onclick="toggleReviewVisibility(${i})">${r.visible?'Masquer':'Afficher'}</button>
+</td></tr>`;}).join('');
+}
+
+function openReviewModal(){
+editingReviewIdx=-1;
+document.getElementById('reviewModalTitle').textContent='Ajouter un avis';
+document.getElementById('btnDeleteReview').style.display='none';
+document.getElementById('frName').value='';
+document.getElementById('frRating').value='5';
+document.getElementById('frProduct').value='';
+document.getElementById('frDate').value=new Date().toISOString().split('T')[0];
+document.getElementById('frText').value='';
+document.getElementById('frVisible').checked=true;
+document.getElementById('reviewModal').classList.add('active');
+}
+
+function editReview(idx){
+editingReviewIdx=idx;
+const r=localReviews[idx];
+document.getElementById('reviewModalTitle').textContent='Modifier l\'avis de '+r.name;
+document.getElementById('btnDeleteReview').style.display='';
+document.getElementById('frName').value=r.name;
+document.getElementById('frRating').value=r.rating;
+document.getElementById('frProduct').value=r.product;
+document.getElementById('frDate').value=r.date;
+document.getElementById('frText').value=r.text;
+document.getElementById('frVisible').checked=r.visible;
+document.getElementById('reviewModal').classList.add('active');
+}
+
+function closeReviewModal(){document.getElementById('reviewModal').classList.remove('active')}
+
+function saveReview(){
+const name=document.getElementById('frName').value.trim();
+const rating=parseInt(document.getElementById('frRating').value);
+const product=document.getElementById('frProduct').value.trim();
+const date=document.getElementById('frDate').value;
+const text=document.getElementById('frText').value.trim();
+const visible=document.getElementById('frVisible').checked;
+if(!name||!text){toast('Nom et texte sont obligatoires','error');return}
+const nextId=localReviews.length?Math.max(...localReviews.map(r=>r.id))+1:1;
+if(editingReviewIdx>=0){
+localReviews[editingReviewIdx]={...localReviews[editingReviewIdx],name,rating,product,date,text,visible};
+toast('Avis modifié');
+}else{
+localReviews.push({id:nextId,name,rating,product,text,date,visible});
+toast('Avis ajouté');
+}
+closeReviewModal();
+renderReviewTable();
+}
+
+function deleteReview(){
+if(editingReviewIdx<0) return;
+if(!confirm('Supprimer cet avis ?')) return;
+localReviews.splice(editingReviewIdx,1);
+closeReviewModal();
+renderReviewTable();
+toast('Avis supprimé');
+}
+
+function toggleReviewVisibility(idx){
+localReviews[idx].visible=!localReviews[idx].visible;
+renderReviewTable();
+toast(localReviews[idx].visible?'Avis affiché':'Avis masqué');
+}
+
 document.addEventListener('keydown',e=>{
-if(e.key==='Escape'){closeEditModal();closeStripeModal()}
+if(e.key==='Escape'){closeEditModal();closeStripeModal();closeReviewModal()}
 });
 </script>
 </body>
